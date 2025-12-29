@@ -65,7 +65,8 @@ export const AuthProvider = ({ children }) => {
 
   const signup = async (userData) => {
     try {
-      const response = await axios.post(`${API_URL}/auth/signup`, userData);
+      const response = await axios.post(`${API_URL}/auth/register`, userData);
+
       return { 
         success: true,
         requiresVerification: response.data.requiresVerification || false,
